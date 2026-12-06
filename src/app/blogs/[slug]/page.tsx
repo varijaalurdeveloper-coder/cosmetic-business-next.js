@@ -9,6 +9,7 @@ export async function generateStaticParams() {
   return allBlogPostsSorted.map((post) => ({ slug: post.slug }));
 }
 
+<<<<<<< HEAD
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const post = allBlogPostsSorted.find((entry) => entry.slug === params.slug);
 
@@ -23,6 +24,71 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 
   const imageUrl = getBlogImageUrl(post.slug);
+=======
+  useEffect(() => {
+    const rawSlug = params?.slug;
+
+    if (!rawSlug) {
+      setPost(null);
+      setLoading(false);
+      return;
+    }
+
+    // ✅ FIX: Ensure slug is always a string
+    const slug = Array.isArray(rawSlug) ? rawSlug[0] : rawSlug;
+
+    const storedPosts = loadAdminBlogPosts();
+    const allPosts = new Map<string, BlogPost>();
+
+    allBlogPostsSorted.forEach((entry) => allPosts.set(entry.slug, entry));
+    storedPosts.forEach((entry) => allPosts.set(entry.slug, entry));
+
+    setPost(allPosts.get(slug) ?? null);
+    setLoading(false);
+  }, [params?.slug]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#e8fef4] px-4">
+        <p className="text-gray-600">Loading blog post...</p>
+      </div>
+    );
+  }
+
+  if (!post) {
+    return (
+      <div className="min-h-screen bg-[#e8fef4] px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl rounded-3xl bg-white p-10 shadow-[0_8px_24px_rgba(16,24,40,0.08)] text-center">
+          <p className="text-xl font-semibold text-gray-900">Blog post not found.</p>
+          <p className="mt-3 text-gray-500">
+            It may have been deleted or the slug is invalid.
+          </p>
+          <Link href="/blogs">
+            <Button className="mt-6">Back to blog list</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#e8fef4]">
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <Link href="/blogs">
+                  <Button variant="outline" className="inline-flex items-center gap-2">
+                    <ArrowLeft className="h-4 w-4" /> Back to Blog
+                  </Button>
+                </Link>
+              </div>
+              <span className="inline-flex rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-800">
+                {post.category}
+              </span>
+            </div>
+>>>>>>> be8b383e6acb5b0c06505512d53c965a576955b5
 
   return {
     title: `${post.title} | Rima Cosmetics`,

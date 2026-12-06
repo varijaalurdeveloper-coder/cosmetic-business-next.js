@@ -13,6 +13,7 @@
   --font-size: 16px;
   --radius: 0.75rem;
 
+<<<<<<< HEAD
   --color-primary: #3C4F22;
   --color-primary-dark: #263819;
   --color-secondary: #85832B;
@@ -42,6 +43,17 @@
   --ring: #85832B;
 
   --border: #DDC59A;
+=======
+  --background: #ffffff;
+  --foreground: #151b2a;
+
+  --primary: #00a63d;
+  --secondary: #151b2a;
+  --muted: #f3f5f4;
+  --accent: #ffffff;
+
+  --border: #e3e8e5;
+>>>>>>> be8b383e6acb5b0c06505512d53c965a576955b5
 }
 
 /* =========================
@@ -140,6 +152,14 @@
 ========================= */
 
 @layer utilities {
+  .announcement-bar {
+    @apply bg-[#151b2a] px-4 py-2 text-center text-[10px] uppercase tracking-[0.18em] text-white sm:text-xs;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.22em] text-[#008d34] sm:text-xs;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
@@ -160,8 +180,12 @@
 
 @layer components {
   .blog-shell {
+<<<<<<< HEAD
     @apply min-h-screen;
     background: var(--color-background-soft);
+=======
+    @apply min-h-screen bg-[#e8fef4];
+>>>>>>> be8b383e6acb5b0c06505512d53c965a576955b5
   }
 
   .blog-card {
