@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ShoppingCart, User, LogOut, Menu } from "lucide-react";
 import { Button } from "./ui/button";
@@ -41,20 +42,22 @@ export function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-40 border-b bg-white shadow-sm">
+    <nav className="sticky top-0 z-40 border-b border-[#DDC59A] bg-[#F8F1E3]/95 shadow-[0_3px_14px_rgba(38,56,25,0.07)] backdrop-blur">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-3">
           <Link href="/" className="flex min-w-0 items-center space-x-3">
-            <img
+            <Image
               src="/assets/RimaCosmeticsLogo.svg"
               alt="Rima Cosmetics Logo"
-              className="h-14 w-14 rounded-full border border-emerald-200/80 bg-white/90 object-contain shadow-sm shrink-0"
+              width={56}
+              height={56}
+              className="h-12 w-12 shrink-0 rounded-xl border border-[#DDC59A] bg-[#EDDAB4] object-contain p-0.5 shadow-sm sm:h-14 sm:w-14"
             />
             <div className="min-w-0 flex flex-col">
-              <span className="truncate text-sm font-semibold text-gray-900 sm:text-base">
+              <span className="truncate font-serif text-sm font-semibold text-[#3C4F22] sm:text-base">
                 Rima Cosmetics
               </span>
-              <span className="truncate text-[10px] text-green-600 sm:text-xs">
+              <span className="truncate text-[10px] text-[#A97630] sm:text-xs">
                 100% Organic
               </span>
             </div>
@@ -68,9 +71,10 @@ export function Navbar() {
                 href={link.href}
                 className={`transition-colors ${
                   isActive(link.href)
-                    ? "text-green-600"
-                    : "text-gray-700 hover:text-green-600"
+                    ? "border-b border-[#A97630] pb-1 text-[#3C4F22]"
+                    : "border-b border-transparent pb-1 text-[#4E4C3D] hover:border-[#A97630] hover:text-[#737220]"
                 }`}
+                aria-current={isActive(link.href) ? "page" : undefined}
               >
                 {link.label}
               </Link>
@@ -81,8 +85,8 @@ export function Navbar() {
                 href="/admin"
                 className={
                   isActive("/admin")
-                    ? "text-green-600"
-                    : "text-gray-700 hover:text-green-600"
+                    ? "text-[#3C4F22]"
+                    : "text-[#4E4C3D] hover:text-[#737220]"
                 }
               >
                 Admin
@@ -94,8 +98,8 @@ export function Navbar() {
                 href="/orders"
                 className={
                   isActive("/orders")
-                    ? "text-green-600"
-                    : "text-gray-700 hover:text-green-600"
+                    ? "text-[#3C4F22]"
+                    : "text-[#4E4C3D] hover:text-[#737220]"
                 }
               >
                 My Orders
@@ -106,9 +110,9 @@ export function Navbar() {
           {/* Right Section */}
           <div className="flex items-center space-x-2 sm:space-x-3">
             <Link href="/cart" className="relative shrink-0">
-              <ShoppingCart className="h-6 w-6 text-gray-700 transition-colors hover:text-green-600" />
+              <ShoppingCart className="h-6 w-6 text-[#3C4F22] transition-colors hover:text-[#A97630]" />
               {totalItems > 0 && (
-                <Badge className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-green-600 p-0 text-[10px]">
+                <Badge className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#C46323] p-0 text-[10px] text-white">
                   {totalItems}
                 </Badge>
               )}
@@ -155,13 +159,13 @@ export function Navbar() {
 
               <SheetContent
                 side="right"
-                className="w-[85vw] max-w-[320px] bg-white p-0"
+                className="w-[85vw] max-w-[320px] border-l border-[#DDC59A] bg-[#F8F1E3] p-0"
               >
-                <SheetHeader className="border-b px-6 py-5 text-left">
-                  <SheetTitle className="text-xl font-semibold text-gray-900">
+                <SheetHeader className="border-b border-[#DDC59A] px-6 py-5 text-left">
+                  <SheetTitle className="font-serif text-xl font-semibold text-[#3C4F22]">
                     Menu
                   </SheetTitle>
-                  <SheetDescription className="text-sm text-gray-500">
+                  <SheetDescription className="text-sm text-[#625B48]">
                     Navigate through the site
                   </SheetDescription>
                 </SheetHeader>
@@ -174,8 +178,8 @@ export function Navbar() {
                       onClick={handleLinkClick}
                       className={`rounded-lg px-4 py-3 text-base transition-colors ${
                         isActive(link.href)
-                          ? "bg-green-50 font-medium text-green-600"
-                          : "text-gray-700 hover:bg-gray-50"
+                          ? "bg-[#E8D6B2] font-medium text-[#3C4F22]"
+                          : "text-[#4E4C3D] hover:bg-[#F1E6D0]"
                       }`}
                     >
                       {link.label}
@@ -188,8 +192,8 @@ export function Navbar() {
                       onClick={handleLinkClick}
                       className={`rounded-lg px-4 py-3 text-base transition-colors ${
                         isActive("/admin")
-                          ? "bg-green-50 font-medium text-green-600"
-                          : "text-gray-700 hover:bg-gray-50"
+                          ? "bg-[#E8D6B2] font-medium text-[#3C4F22]"
+                          : "text-[#4E4C3D] hover:bg-[#F1E6D0]"
                       }`}
                     >
                       Admin
@@ -202,15 +206,15 @@ export function Navbar() {
                       onClick={handleLinkClick}
                       className={`rounded-lg px-4 py-3 text-base transition-colors ${
                         isActive("/orders")
-                          ? "bg-green-50 font-medium text-green-600"
-                          : "text-gray-700 hover:bg-gray-50"
+                          ? "bg-[#E8D6B2] font-medium text-[#3C4F22]"
+                          : "text-[#4E4C3D] hover:bg-[#F1E6D0]"
                       }`}
                     >
                       My Orders
                     </Link>
                   )}
 
-                  <div className="mt-4 border-t pt-4">
+                  <div className="mt-4 border-t border-[#DDC59A] pt-4">
                     {user ? (
                       <Button
                         variant="ghost"

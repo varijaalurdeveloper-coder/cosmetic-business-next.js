@@ -71,12 +71,12 @@ export default function ContactPageClient() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <section className="bg-gradient-to-r from-green-50 to-emerald-50 py-16">
+    <div className="min-h-screen bg-[#F8F1E3]">
+      <section className="border-b border-[#DDC59A] bg-gradient-to-r from-[#EDDAB4] to-[#F8F1E3] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="mb-4">Get In Touch</h1>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Have questions about our products? We'd love to hear from you. Reach out and let's
+          <p className="mx-auto max-w-2xl text-lg text-[#625B48]">
+            Have questions about our products? We&apos;d love to hear from you. Reach out and let&apos;s
             start a conversation.
           </p>
         </div>
@@ -86,33 +86,33 @@ export default function ContactPageClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             <div className="text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
-                <Mail className="h-8 w-8 text-green-600" />
+              <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#E8D6B2]">
+                <Mail className="h-8 w-8 text-[#3C4F22]" />
               </div>
               <h3 className="mb-2">Email</h3>
-              <p className="text-gray-600">
-                <a href="mailto:info@rimacosmetics.com" className="hover:text-green-600">
+              <p className="text-[#625B48]">
+                <a href="mailto:info@rimacosmetics.com" className="transition-colors hover:text-[#A97630]">
                   info@rimacosmetics.com
                 </a>
               </p>
             </div>
             <div className="text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
-                <Phone className="h-8 w-8 text-green-600" />
+              <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#E8D6B2]">
+                <Phone className="h-8 w-8 text-[#737220]" />
               </div>
               <h3 className="mb-2">Phone</h3>
-              <p className="text-gray-600">
-                <a href="tel:+919876543210" className="hover:text-green-600">
+              <p className="text-[#625B48]">
+                <a href="tel:+919876543210" className="transition-colors hover:text-[#A97630]">
                   +91 98765 43210
                 </a>
               </p>
             </div>
             <div className="text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
-                <MapPin className="h-8 w-8 text-green-600" />
+              <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#E8D6B2]">
+                <MapPin className="h-8 w-8 text-[#C46323]" />
               </div>
               <h3 className="mb-2">Location</h3>
-              <p className="text-gray-600">
+              <p className="text-[#625B48]">
                 Chennai, Tamil Nadu<br />
                 India
               </p>
@@ -124,8 +124,8 @@ export default function ContactPageClient() {
               <h2 className="mb-8">Send us a Message</h2>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <Label htmlFor="name" className="mb-2">
-                    Full Name <span className="text-red-500">*</span>
+                  <Label htmlFor="name" className="mb-2 text-[#3C4F22]">
+                    Full Name <span className="text-[#C46323]">*</span>
                   </Label>
                   <Input
                     id="name"
@@ -137,8 +137,8 @@ export default function ContactPageClient() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="email" className="mb-2">
-                    Email Address <span className="text-red-500">*</span>
+                  <Label htmlFor="email" className="mb-2 text-[#3C4F22]">
+                    Email Address <span className="text-[#C46323]">*</span>
                   </Label>
                   <Input
                     id="email"
@@ -151,7 +151,7 @@ export default function ContactPageClient() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="phone" className="mb-2">
+                  <Label htmlFor="phone" className="mb-2 text-[#3C4F22]">
                     Phone Number
                   </Label>
                   <Input
@@ -163,7 +163,7 @@ export default function ContactPageClient() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="subject" className="mb-2">
+                  <Label htmlFor="subject" className="mb-2 text-[#3C4F22]">
                     Subject
                   </Label>
                   <Input
@@ -175,8 +175,8 @@ export default function ContactPageClient() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="message" className="mb-2">
-                    Message <span className="text-red-500">*</span>
+                  <Label htmlFor="message" className="mb-2 text-[#3C4F22]">
+                    Message <span className="text-[#C46323]">*</span>
                   </Label>
                   <Textarea
                     id="message"
@@ -191,40 +191,40 @@ export default function ContactPageClient() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-green-600 hover:bg-green-700 text-white"
+                  className="w-full bg-[#3C4F22] text-[#F8F1E3] hover:bg-[#263819]"
                 >
                   {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
               </form>
             </div>
 
-            <div className="bg-white p-8 rounded-lg shadow-sm">
+            <div className="rounded-xl border border-[#DDC59A] bg-[#FCF8EF] p-8 shadow-sm">
               <h3 className="mb-6">Why Contact Us?</h3>
-              <ul className="space-y-4 text-gray-600">
+              <ul className="space-y-4 text-[#625B48]">
                 <li className="flex items-start">
-                  <span className="text-green-600 mr-3 mt-1">✓</span>
+                  <span className="mr-3 mt-1 text-[#737220]">✓</span>
                   <span>Product inquiries and recommendations</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-green-600 mr-3 mt-1">✓</span>
+                  <span className="mr-3 mt-1 text-[#737220]">✓</span>
                   <span>Bulk orders and wholesale partnerships</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-green-600 mr-3 mt-1">✓</span>
+                  <span className="mr-3 mt-1 text-[#737220]">✓</span>
                   <span>Customization and special requests</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-green-600 mr-3 mt-1">✓</span>
+                  <span className="mr-3 mt-1 text-[#737220]">✓</span>
                   <span>Feedback and suggestions</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-green-600 mr-3 mt-1">✓</span>
+                  <span className="mr-3 mt-1 text-[#737220]">✓</span>
                   <span>General questions about our brand</span>
                 </li>
               </ul>
 
-              <div className="mt-8 p-4 bg-green-50 rounded-lg">
-                <p className="text-sm text-gray-700">
+              <div className="mt-8 rounded-lg border border-[#DDC59A] bg-[#F1E6D0] p-4">
+                <p className="text-sm text-[#4E4C3D]">
                   <strong>Response Time:</strong> We typically respond to all inquiries within 24-48 hours during business days.
                 </p>
               </div>

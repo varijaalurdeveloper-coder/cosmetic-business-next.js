@@ -54,11 +54,11 @@ export default function ProductListClient() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#F1E6D0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="mb-12">
           <h1 className="mb-4">Our Products</h1>
-          <p className="text-gray-600 mb-8">
+          <p className="mb-8 text-[#625B48]">
             Explore our complete range of organic cosmetic products
           </p>
 
@@ -66,7 +66,7 @@ export default function ProductListClient() {
             <Button
               variant={selectedCategory === null ? "default" : "outline"}
               onClick={() => setSelectedCategory(null)}
-              className={selectedCategory === null ? "bg-green-600 hover:bg-green-700" : ""}
+              className={selectedCategory === null ? "bg-[#3C4F22] text-[#F8F1E3] hover:bg-[#263819]" : "border-[#3C4F22] bg-[#F8F1E3] text-[#3C4F22] hover:bg-[#E8D6B2]"}
             >
               All Products
             </Button>
@@ -76,7 +76,7 @@ export default function ProductListClient() {
                 key={category}
                 variant={selectedCategory === category ? "default" : "outline"}
                 onClick={() => setSelectedCategory(category)}
-                className={selectedCategory === category ? "bg-green-600 hover:bg-green-700" : ""}
+                className={selectedCategory === category ? "bg-[#3C4F22] text-[#F8F1E3] hover:bg-[#263819]" : "border-[#3C4F22] bg-[#F8F1E3] text-[#3C4F22] hover:bg-[#E8D6B2]"}
               >
                 {category
                   ?.split("-")
@@ -89,9 +89,9 @@ export default function ProductListClient() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProducts.map((product) => (
-            <Card key={product.id} className="h-full hover:shadow-lg transition-shadow">
+            <Card key={product.id} className="h-full border-[#DDC59A] bg-[#FCF8EF] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
               <CardContent className="p-4">
-                <div className="aspect-square mb-4 overflow-hidden rounded-lg bg-gray-100">
+                <div className="mb-4 aspect-square overflow-hidden rounded-lg bg-[#F1E6D0]">
                   <ImageWithFallback
                     src={product.image}
                     alt={product.name}
@@ -102,19 +102,19 @@ export default function ProductListClient() {
                 </div>
 
                 <h3 className="mb-2">{product.name}</h3>
-                <p className="text-gray-600 text-sm mb-4">{product.description}</p>
+                <p className="mb-4 text-sm text-[#625B48]">{product.description}</p>
 
                 {product.volume && (
-                  <p className="text-xs text-gray-500 mb-2">{product.volume}</p>
+                  <p className="mb-2 text-xs text-[#737220]">{product.volume}</p>
                 )}
 
                 <div className="flex items-center justify-between">
-                  <span className="text-green-600 font-semibold">₹{product.price}</span>
+                  <span className="font-semibold text-[#885B1F]">₹{product.price}</span>
 
                   <Button
                     size="sm"
                     onClick={() => handleAddToCart(product)}
-                    className="bg-green-600 hover:bg-green-700"
+                    className="bg-[#3C4F22] text-[#F8F1E3] hover:bg-[#263819]"
                   >
                     <ShoppingCart className="h-4 w-4 mr-1" />
                     Add
@@ -127,8 +127,8 @@ export default function ProductListClient() {
 
         {filteredProducts.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-600 mb-4">No products found in this category</p>
-            <Button onClick={() => setSelectedCategory(null)} className="bg-green-600 hover:bg-green-700">
+            <p className="mb-4 text-[#625B48]">No products found in this category</p>
+            <Button onClick={() => setSelectedCategory(null)} className="bg-[#3C4F22] text-[#F8F1E3] hover:bg-[#263819]">
               View All Products
             </Button>
           </div>

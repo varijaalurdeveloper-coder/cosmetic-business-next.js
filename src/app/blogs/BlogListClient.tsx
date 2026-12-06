@@ -48,16 +48,16 @@ export default function BlogListClient() {
   }, [activeCategory, searchQuery, posts]);
 
   return (
-    <div className="min-h-screen bg-[#eaf6ef]">
-      <section className="bg-[#05a126] text-white">
-        <div className="mx-auto flex min-h-[360px] max-w-7xl items-center justify-center px-5 py-14 text-center sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F8F1E3]">
+      <section className="border-b border-[#DDC59A] bg-[#EDDAB4] text-[#3C4F22]">
+        <div className="mx-auto flex min-h-[320px] max-w-7xl items-center justify-center px-5 py-14 text-center sm:px-6 lg:px-8">
           <div className="max-w-4xl">
-            <h1 className="mx-auto max-w-4xl text-4xl font-medium leading-tight tracking-tight sm:text-5xl md:text-6xl">
+            <h1 className="mx-auto max-w-4xl text-4xl font-medium leading-tight sm:text-5xl md:text-6xl">
               Natural Beauty &amp;
               <br />
               Skincare Blog
             </h1>
-            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-white/95 sm:text-xl">
+            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-[#625B48] sm:text-xl">
               Expert advice, natural remedies, and organic beauty tips for healthy, glowing skin
             </p>
           </div>
@@ -66,19 +66,19 @@ export default function BlogListClient() {
 
       <section className="-mt-2 px-4 pb-10 pt-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <div className="rounded-[28px] bg-white p-5 shadow-[0_8px_24px_rgba(16,24,40,0.08)] sm:p-7">
+          <div className="rounded-xl border border-[#DDC59A] bg-[#FCF8EF] p-5 shadow-sm sm:p-7">
             <div className="relative mb-6">
-              <Search className="pointer-events-none absolute left-5 top-1/2 h-6 w-6 -translate-y-1/2 text-[#9ca3af]" />
+              <Search className="pointer-events-none absolute left-5 top-1/2 h-6 w-6 -translate-y-1/2 text-[#737220]" />
               <input
                 type="text"
                 placeholder="Search blog posts..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-16 w-full rounded-[20px] border-0 bg-[#f3f2f7] pl-14 pr-4 text-lg text-[#1f2937] outline-none ring-0 placeholder:text-[#8b8fa3] focus:outline-none focus:ring-2 focus:ring-green-500/20"
+                className="h-14 w-full rounded-lg border border-[#DDC59A] bg-[#F8F1E3] pl-14 pr-4 text-lg text-[#263819] outline-none placeholder:text-[#746C59] focus:ring-2 focus:ring-[#85832B]/25"
               />
             </div>
 
-            <div className="rounded-[24px] bg-[#edf8f1] px-4 py-5 sm:px-6 sm:py-6">
+            <div className="rounded-lg bg-[#F1E6D0] px-4 py-5 sm:px-6 sm:py-6">
               <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-4">
                 {categoryTabs.map((category) => {
                   const isActive = activeCategory === category;
@@ -89,7 +89,7 @@ export default function BlogListClient() {
                       type="button"
                       onClick={() => setActiveCategory(category)}
                       className={`min-h-[54px] rounded-full px-4 text-center text-base font-medium transition-all sm:text-lg ${
-                        isActive ? "bg-[#08c12d] text-white shadow-sm" : "bg-transparent text-[#111827] hover:text-green-700"
+                        isActive ? "bg-[#3C4F22] text-[#F8F1E3] shadow-sm" : "bg-transparent text-[#4E4C3D] hover:text-[#737220]"
                       }`}
                     >
                       {category}
@@ -105,7 +105,7 @@ export default function BlogListClient() {
       <section className="px-4 pb-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 px-1">
-            <p className="text-sm text-[#4b5563] sm:text-base">
+            <p className="text-sm text-[#625B48] sm:text-base">
               {filteredPosts.length} articles{activeCategory !== "All Posts" ? ` in ${activeCategory}` : ""} • {categories.length} categories
             </p>
           </div>
@@ -113,9 +113,9 @@ export default function BlogListClient() {
           {filteredPosts.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
               {filteredPosts.map((post) => (
-                <Card key={post.id} className="overflow-hidden rounded-[24px] border-0 bg-white shadow-[0_8px_24px_rgba(16,24,40,0.08)] transition-transform duration-200 hover:-translate-y-1">
+                <Card key={post.id} className="overflow-hidden rounded-xl border border-[#DDC59A] bg-[#FCF8EF] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
                   <Link href={`/blogs/${post.slug}`} className="block">
-                    <div className="h-56 overflow-hidden bg-[#e5e7eb]">
+                    <div className="h-56 overflow-hidden bg-[#F1E6D0]">
                       <Image
                         src={getBlogImageUrl(post.slug)}
                         alt={post.title}
@@ -128,20 +128,20 @@ export default function BlogListClient() {
 
                   <CardContent className="flex h-full flex-col p-6">
                     <div className="mb-4">
-                      <span className="inline-flex rounded-full bg-green-100 px-4 py-1.5 text-xs font-semibold text-green-800">
+                      <span className="inline-flex rounded-full bg-[#E8D6B2] px-4 py-1.5 text-xs font-semibold text-[#5F5E18]">
                         {post.category}
                       </span>
                     </div>
 
                     <Link href={`/blogs/${post.slug}`}>
-                      <h3 className="mb-3 line-clamp-2 text-xl font-semibold leading-snug text-[#111827] transition-colors hover:text-green-700">
+                      <h3 className="mb-3 line-clamp-2 text-xl font-semibold leading-snug text-[#263819] transition-colors hover:text-[#737220]">
                         {post.title}
                       </h3>
                     </Link>
 
-                    <p className="mb-5 line-clamp-3 text-sm leading-6 text-[#6b7280]">{post.excerpt}</p>
+                    <p className="mb-5 line-clamp-3 text-sm leading-6 text-[#625B48]">{post.excerpt}</p>
 
-                    <div className="mb-5 space-y-2 text-sm text-[#6b7280]">
+                    <div className="mb-5 space-y-2 text-sm text-[#746C59]">
                       <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4" />
                         <span>{post.publishDate}</span>
@@ -156,8 +156,8 @@ export default function BlogListClient() {
                       </div>
                     </div>
 
-                    <div className="mt-auto border-t border-[#e5e7eb] pt-4">
-                      <Link href={`/blogs/${post.slug}`} className="inline-flex items-center text-sm font-semibold text-[#08a526] transition-colors hover:text-green-700">
+                    <div className="mt-auto border-t border-[#DDC59A] pt-4">
+                      <Link href={`/blogs/${post.slug}`} className="inline-flex items-center text-sm font-semibold text-[#3C4F22] transition-colors hover:text-[#A97630]">
                         Read Article →
                       </Link>
                     </div>
@@ -166,8 +166,8 @@ export default function BlogListClient() {
               ))}
             </div>
           ) : (
-            <div className="rounded-[24px] bg-white px-6 py-14 text-center shadow-[0_8px_24px_rgba(16,24,40,0.08)]">
-              <p className="text-base text-[#4b5563]">No blog posts found for your search.</p>
+            <div className="rounded-xl border border-[#DDC59A] bg-[#FCF8EF] px-6 py-14 text-center shadow-sm">
+              <p className="text-base text-[#625B48]">No blog posts found for your search.</p>
             </div>
           )}
         </div>
