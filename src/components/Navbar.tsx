@@ -49,13 +49,9 @@ export function Navbar() {
             <Image
               src="/assets/RimaCosmeticsLogo.svg"
               alt="Rima Cosmetics Logo"
-<<<<<<< HEAD
               width={56}
               height={56}
               className="h-12 w-12 shrink-0 rounded-xl border border-[#DDC59A] bg-[#EDDAB4] object-contain p-0.5 shadow-sm sm:h-14 sm:w-14"
-=======
-              className="!size-10 max-w-none shrink-0 object-contain"
->>>>>>> be8b383e6acb5b0c06505512d53c965a576955b5
             />
             <div className="min-w-0 flex flex-col">
               <span className="truncate font-serif text-sm font-semibold text-[#3C4F22] sm:text-base">
